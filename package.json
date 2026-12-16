@@ -5,7 +5,8 @@
   "repository": "git@github.com:Scalingo/n8n-scalingo.git",
   "scripts": {
     "start": "./scripts/start.sh",
-    "scalingo-cleanup": "./scripts/prune-slug.sh"
+    "scalingo-cleanup": "./scripts/prune-slug.sh",
+    "scalingo-prebuild": "./scripts/n8n-version.sh"
   },
   "license": "MIT",
   "dependencies": {
