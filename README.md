@@ -53,3 +53,10 @@ scalingo -a my-n8n git-setup
 git push scalingo master
 ```
 
+
+## Pinning the n8n version
+
+Set `N8N_VERSION` to an exact release (e.g. `2.49.6`) and redeploy. Before `npm ci`, `scripts/n8n-version.sh`
+updates `package-lock.json` to that release, only accepting dependencies published shortly after it
+(1 hour, widened to 1 day then 7 days if a dependency cannot be resolved). Without `N8N_VERSION`, the
+version from `package-lock.json` is installed.
