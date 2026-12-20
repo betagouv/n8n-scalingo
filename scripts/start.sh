@@ -31,4 +31,6 @@ if [[ "$REDIS_URL" ]]; then
   fi
 fi
 
+node scripts/check-migrations.js
+
 npx n8n $*

@@ -8,6 +8,13 @@ Run your own N8N instance with one click.
 
 [![Deploy](https://cdn.scalingo.com/deploy/button.svg)](https://my.scalingo.com/deploy?source=https://github.com/Scalingo/n8n-scalingo#master)
 
+## Refusing a database migrated by a newer n8n
+
+Before starting n8n, `scripts/start.sh` runs `scripts/check-migrations.js`: if the database holds migrations
+unknown to the installed n8n, it was migrated by a newer release and the process exits. n8n does not support
+a downgrade, yet starts anyway. On a deployment, a process that does not start fails the deployment and the
+previous containers keep running. `N8N_SKIP_MIGRATION_CHECK=true` disables the check.
+
 ## Steps to deploy N8N manually
 
 1. Create an application on Scalingo
