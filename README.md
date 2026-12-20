@@ -2,6 +2,16 @@
 
 # Deploy N8N on Scalingo
 
+## Running behind oauth2-proxy (`oauth2` branch)
+
+The `web` process (`scripts/web.sh`) starts n8n on port 8080, then oauth2-proxy on `$PORT` once n8n answers
+`/healthz/readiness`. A deployment only goes live if the new container binds `$PORT` within 60 seconds, so the
+process exits before binding it, and the deployment fails while the previous containers keep running, when:
+
+- n8n exits or is not ready after `N8N_BOOT_TIMEOUT` seconds (50 by default); a migration that takes longer
+  fails the deployment as well;
+- `OAUTH2_PROXY_UPSTREAMS` is not `http://127.0.0.1:8080`: any other value makes every request fail with a 502.
+
 ## One-click deployment
 
 Run your own N8N instance with one click.
